@@ -1,0 +1,58 @@
+TABELLA PER LA CLASSIFICAZIONE / VALUTAZIONE DEL RISCHIO
+(Allegato alla Circolare del Gabinetto del Ministro dell'Interno prot. 11001/110(10) del 28/07/2017)
+
+EVENTO: Festa di Primavera Centocelle
+DATA: 12 aprile 2026
+LUOGO: Piazza dei Mirti, Municipio V, Roma
+ORGANIZZATORE: Associazione Culturale "Centocelle Viva"
+
+SEZIONE A — VARIABILI LEGATE ALL'EVENTO
+
+Periodicità dell'evento: Annualmente → 1
+Tipologia dell'evento: Intrattenimento → 2
+
+Altre variabili:
+- Categorie deboli (bambini): SÌ → +1
+- Prevista vendita/consumo alcol: NO → 0
+- Possibile consumo droghe: NO → 0
+- Evento pubblicizzato dai media: NO → 0
+- Figure politiche/religiose: NO → 0
+- Possibili difficoltà viabilità: NO → 0
+- Tensioni socio-politiche: NO → 0
+
+Durata: < 12 ore → 1
+
+Luogo:
+- In città: +1
+- All'aperto: +2
+- Localizzato e ben definito: +1
+- Non delimitato da recinzioni: +1
+- Recinzioni temporanee: NO → 0
+- Ponteggio/palco/coperture: NO → 0
+
+Logistica dell'area:
+- Servizi igienici disponibili: SÌ (bar adiacenti) → -1
+- Disponibilità acqua: SÌ (fontanella) → -1
+- Punto di ristoro: SÌ → -1
+- Buona accessibilità mezzi soccorso VVF: SÌ → -1
+
+SUBTOTALE A: 1 + 2 + 1 + 1 + 1 + 2 + 1 + 1 + (-1) + (-1) + (-1) + (-1) = 6
+
+SEZIONE B — VARIABILI LEGATE AL PUBBLICO/PARTECIPANTI
+
+Stima partecipanti: 0-200 → 1
+Età media partecipanti: 25-65 (famiglie) → 1
+Densità partecipanti/mq: Bassa <0.7/mq (200mq per 150 persone = 0.75, ma area aperta e non tutto il pubblico è presente contemporaneamente) → -1
+Condizione partecipanti: Rilassato → 1
+Posizione partecipanti: In parte seduti → 2
+
+SUBTOTALE B: 1 + 1 + (-1) + 1 + 2 = 4
+
+TOTALE = SUBTOTALE A + SUBTOTALE B = 6 + 4 = 10
+
+LIVELLO DI RISCHIO: BASSO (< 15)
+
+Il/La sottoscritto/a Marco Bianchi, in qualità di organizzatore, dichiara che il punteggio di rischio è pari a 10 (BASSO) e si impegna ad adottare tutte le misure di sicurezza previste e a predisporre il piano di emergenza ed evacuazione.
+
+Firma: Marco Bianchi [firmato]
+Data: 14 febbraio 2026

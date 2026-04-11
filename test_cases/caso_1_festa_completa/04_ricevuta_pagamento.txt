@@ -1,0 +1,17 @@
+RICEVUTA DI PAGAMENTO
+
+Banca: UniCredit S.p.A.
+Filiale: Roma Centocelle — Via dei Castani
+
+Ordinante: Associazione Culturale "Centocelle Viva"
+C.F.: 97123456789
+
+Beneficiario: Roma Capitale — Tesoreria
+IBAN: IT 69 P 02008 05117 000400017084
+
+Causale: Diritti di istruttoria OSP eventi — Municipio V — Festa di Primavera Centocelle 12/04/2026
+Importo: €81,20
+Data operazione: 13/02/2026
+CRO: 2026021300012345678
+
+Stato: ESEGUITO

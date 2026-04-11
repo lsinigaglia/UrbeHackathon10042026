@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IstruttorIA — Pre-istruttoria Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">&#9878;</span>
+        <div>
+          <h1>IstruttorIA</h1>
+          <p class="subtitle">Pre-istruttoria Copilot &mdash; Ufficio Eventi Municipale</p>
+        </div>
+      </div>
+      <div class="header-badge">Municipio Roma V</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Input Panel -->
+    <section id="input-panel">
+      <div class="panel">
+        <h2>Pratica in ingresso</h2>
+        <p class="panel-desc">Seleziona un caso di test o carica i documenti di una pratica PEC.</p>
+
+        <div class="test-cases" id="test-cases">
+          <p class="loading">Caricamento casi di test...</p>
+        </div>
+
+        <div class="divider"><span>oppure</span></div>
+
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-icon">&#128194;</div>
+          <p>Trascina i file qui o <label for="file-input" class="upload-link">seleziona file</label></p>
+          <p class="upload-hint">PDF, immagini, .txt, .docx</p>
+          <input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,.txt,.docx,.eml" hidden>
+        </div>
+        <div id="file-list" class="file-list"></div>
+        <button id="process-upload-btn" class="btn btn-primary" style="display:none">Analizza pratica</button>
+      </div>
+    </section>
+
+    <!-- Processing Indicator -->
+    <section id="processing" style="display:none">
+      <div class="panel processing-panel">
+        <div class="spinner"></div>
+        <p id="processing-stage" class="processing-text">Analisi in corso...</p>
+        <div class="stage-steps">
+          <div class="stage" id="stage-1"><span class="stage-dot"></span> Lettura documenti</div>
+          <div class="stage" id="stage-2"><span class="stage-dot"></span> Classificazione pratica</div>
+          <div class="stage" id="stage-3"><span class="stage-dot"></span> Verifica completezza</div>
+          <div class="stage" id="stage-4"><span class="stage-dot"></span> Rilevamento criticità</div>
+          <div class="stage" id="stage-5"><span class="stage-dot"></span> Proposta operativa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Panel -->
+    <section id="results" style="display:none">
+
+      <!-- Action Banner -->
+      <div id="action-banner" class="action-banner">
+        <div class="action-label">AZIONE PROPOSTA</div>
+        <div class="action-text" id="action-text"></div>
+        <div class="action-explanation" id="action-explanation"></div>
+      </div>
+
+      <div class="results-grid">
+        <!-- Left column: Case Summary -->
+        <div class="results-col">
+          <div class="panel">
+            <h3>Riepilogo Pratica</h3>
+            <div id="case-summary" class="case-summary"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Classificazione</h3>
+            <div id="classification" class="classification"></div>
+          </div>
+
+          <div class="panel" id="escalation-panel" style="display:none">
+            <h3>&#9888; Segnali di Escalation</h3>
+            <div id="escalation-flags" class="escalation-flags"></div>
+          </div>
+        </div>
+
+        <!-- Right column: Checklist & Problems -->
+        <div class="results-col">
+          <div class="panel">
+            <h3>Checklist Documentale <span id="completeness-badge" class="completeness-badge"></span></h3>
+            <div id="checklist" class="checklist"></div>
+          </div>
+
+          <div class="panel" id="problems-panel">
+            <h3>Criticità Rilevate</h3>
+            <div id="problems" class="problems"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operator Notes -->
+      <div class="panel">
+        <h3>Nota per l'Operatore</h3>
+        <div id="operator-notes" class="operator-notes"></div>
+      </div>
+
+      <!-- Emails Sent -->
+      <div class="panel" id="emails-panel" style="display:none">
+        <h3>&#9993; Email Inviate al Cittadino</h3>
+        <div id="emails-sent"></div>
+      </div>
+
+      <!-- Forwards Sent -->
+      <div class="panel" id="forwards-panel" style="display:none">
+        <h3>&#10132; Inoltri ad Altri Uffici</h3>
+        <div id="forwards-sent"></div>
+      </div>
+
+      <!-- Agent Log -->
+      <div class="panel" id="agent-log-panel">
+        <h3>Traccia Agente</h3>
+        <p class="panel-desc">Sequenza delle azioni eseguite dall'agente per analizzare questa pratica.</p>
+        <div id="agent-log" class="agent-log"></div>
+      </div>
+
+      <!-- Files Received -->
+      <div class="panel">
+        <h3>Documenti Ricevuti</h3>
+        <div id="docs-received" class="docs-received"></div>
+      </div>
+
+      <button class="btn btn-secondary" onclick="resetUI()">&#8592; Nuova pratica</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>IstruttorIA &mdash; Hackathon Agentic Hack Rome 2026 &mdash; Pre-istruttoria intelligente per la PA</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

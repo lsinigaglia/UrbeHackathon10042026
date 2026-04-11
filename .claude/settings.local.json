@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.comune.roma.it)",
+      "WebFetch(domain:www.polizialocale.com)",
+      "WebFetch(domain:www.brocardi.it)",
+      "WebFetch(domain:www.studiotecnicovarra.it)",
+      "WebFetch(domain:www.occupazionesuolo.it)",
+      "WebFetch(domain:www.vigilfuoco.it)",
+      "WebFetch(domain:www.sportellounico-altomantovano.it)",
+      "WebFetch(domain:prefettura.interno.gov.it)"
+    ]
+  }
+}
