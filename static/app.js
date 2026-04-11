@@ -3,8 +3,28 @@
 document.addEventListener('DOMContentLoaded', init);
 
 function init() {
+  // Check if this is a /pratica/{id} URL — auto-load results
+  const match = window.location.pathname.match(/^\/pratica\/([a-f0-9]+)$/);
+  if (match) {
+    loadPratica(match[1]);
+    return;
+  }
   loadTestCases();
   setupUpload();
+}
+
+async function loadPratica(praticaId) {
+  document.getElementById('input-panel').style.display = 'none';
+  showProcessing();
+  try {
+    const res = await fetch(`/api/pratica/${praticaId}`);
+    if (!res.ok) throw new Error('Pratica non trovata');
+    const data = await res.json();
+    showResults(data);
+  } catch (e) {
+    alert('Errore: ' + e.message);
+    window.location.href = '/';
+  }
 }
 
 // --- Test Cases ---

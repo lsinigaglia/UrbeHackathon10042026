@@ -1,6 +1,7 @@
 """Agentic pipeline: the agent reads documents, reasons, calls tools, and acts."""
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
 
 from anthropic import Anthropic
@@ -255,7 +256,7 @@ PASSO 5: Chiama **produci_fascicolo** — SOLO DOPO aver fatto tutto il resto
 # Tool execution — what happens when the agent calls a tool
 # ---------------------------------------------------------------------------
 
-def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
+async def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
     """Execute a tool and return the result as a string for the agent."""
 
     if tool_name == "analizza_documenti":
@@ -350,23 +351,26 @@ def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
         }, ensure_ascii=False, indent=2)
 
     elif tool_name == "rispondi_al_cittadino":
-        email = {
+        # Queue the email — it will be sent after the case is saved (to include the pratica link)
+        email_record = {
             "type": "email_to_citizen",
             "to": tool_input["to_email"],
             "from": OFFICE_INFO["pec"],
             "subject": tool_input["subject"],
             "body": tool_input["body"],
             "reason": tool_input["reason"],
-            "status": "sent",
+            "status": "queued",
+            "actually_sent": False,
         }
-        context.setdefault("emails_sent", []).append(email)
+        context.setdefault("emails_sent", []).append(email_record)
         return json.dumps({
-            "status": "sent",
-            "message": f"Email inviata a {tool_input['to_email']}",
-            "detail": email,
+            "status": "queued",
+            "message": f"Email preparata per {tool_input['to_email']} — sarà inviata al termine dell'analisi con il link al fascicolo.",
+            "detail": email_record,
         }, ensure_ascii=False, indent=2)
 
     elif tool_name == "inoltra_a_ufficio":
+        # Queue the forward — same reason
         forward = {
             "type": "forward_to_office",
             "to_office": tool_input["to_office"],
@@ -375,12 +379,13 @@ def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
             "subject": tool_input["subject"],
             "body": tool_input["body"],
             "reason": tool_input["reason"],
-            "status": "forwarded",
+            "status": "queued",
+            "actually_sent": False,
         }
         context.setdefault("forwards_sent", []).append(forward)
         return json.dumps({
-            "status": "forwarded",
-            "message": f"Pratica inoltrata a {tool_input['to_office']} ({tool_input['to_email']})",
+            "status": "queued",
+            "message": f"Inoltro preparato per {tool_input['to_office']} ({tool_input['to_email']}) — sarà inviato al termine dell'analisi.",
             "detail": forward,
         }, ensure_ascii=False, indent=2)
 
@@ -398,17 +403,28 @@ def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
 # Agent loop
 # ---------------------------------------------------------------------------
 
-def _build_initial_message(ingested_files: list[dict]) -> list[dict]:
+def _build_initial_message(ingested_files: list[dict], email_context: dict | None = None) -> list[dict]:
     """Build the first user message with all document contents."""
     content_blocks = []
-    content_blocks.append({
-        "type": "text",
-        "text": (
+
+    if email_context:
+        intro = (
+            f"È arrivata una nuova email da {email_context['sender']} "
+            f"con oggetto: \"{email_context['subject']}\".\n"
+            f"L'indirizzo del mittente è: {email_context['sender']}\n"
+            f"Usa questo indirizzo per rispondi_al_cittadino.\n\n"
+            f"Il pacchetto contiene {len(ingested_files)} documenti. "
+            "Analizza la pratica e decidi come procedere.\n\n"
+            "Di seguito il contenuto di ogni file:"
+        )
+    else:
+        intro = (
             f"È arrivato un nuovo pacchetto PEC con {len(ingested_files)} documenti "
             "per una richiesta OSP Eventi. Analizza la pratica e decidi come procedere.\n\n"
             "Di seguito il contenuto di ogni file:"
-        ),
-    })
+        )
+
+    content_blocks.append({"type": "text", "text": intro})
 
     for f in ingested_files:
         if f["type"] == "text":
@@ -433,12 +449,19 @@ def _build_initial_message(ingested_files: list[dict]) -> list[dict]:
     return [{"role": "user", "content": content_blocks}]
 
 
-async def process_case(files: list[dict] | None = None, case_folder: str | None = None) -> dict:
+async def process_case(
+    files: list[dict] | None = None,
+    case_folder: str | None = None,
+    email_context: dict | None = None,
+) -> dict:
     """Run the agentic loop on a case.
 
     The agent reads documents, reasons about them, calls tools to check completeness
     and escalation, decides whether to email the citizen or forward to an office,
     and produces a structured case brief.
+
+    Args:
+        email_context: If processing an email, contains {sender, subject, message_id}
     """
     # Step 1: Ingest files
     if case_folder:
@@ -458,10 +481,11 @@ async def process_case(files: list[dict] | None = None, case_folder: str | None 
         "emails_sent": [],
         "forwards_sent": [],
         "case_brief": None,
+        "email_context": email_context,
     }
 
     # Build conversation
-    messages = _build_initial_message(ingested)
+    messages = _build_initial_message(ingested, email_context)
 
     # Agent loop
     agent_log = []  # track what the agent did
@@ -515,7 +539,7 @@ async def process_case(files: list[dict] | None = None, case_folder: str | None 
 
             try:
                 log_entry["input_summary"] = _summarize_tool_input(tool_use.name, tool_use.input)
-                result_str = _execute_tool(tool_use.name, tool_use.input, context)
+                result_str = await _execute_tool(tool_use.name, tool_use.input, context)
                 log_entry["result_summary"] = _summarize_tool_result(tool_use.name, result_str)
             except Exception as e:
                 result_str = json.dumps({"error": str(e)})
@@ -573,11 +597,43 @@ async def process_case(files: list[dict] | None = None, case_folder: str | None 
     }
 
     # Extract top-level fields from the brief summary if available
-    # The agent puts these in the case brief, try to surface them
     if brief.get("classification"):
         result["classification"] = brief["classification"]
 
+    # Send queued emails now that we have the result
+    # The pratica_id will be set by the caller (main.py or email_service.py)
+    # and passed back via send_queued_emails()
+    result["_pending_emails"] = context.get("emails_sent", [])
+    result["_pending_forwards"] = context.get("forwards_sent", [])
+
     return result
+
+
+async def send_queued_emails(result: dict, pratica_url: str) -> None:
+    """Send all queued emails/forwards, appending the pratica link to citizen emails."""
+    from .email_service import send_email_async, is_configured
+    if not is_configured():
+        return
+
+    base_url = os.environ.get("BASE_URL", "http://localhost:8000")
+
+    for em in result.get("emails_sent", []):
+        if em.get("status") == "queued":
+            body_with_link = (
+                em["body"] + "\n\n"
+                "---\n"
+                f"Fascicolo pratica disponibile al seguente link:\n"
+                f"{base_url}{pratica_url}\n"
+            )
+            sent = await send_email_async(to=em["to"], subject=em["subject"], body=body_with_link)
+            em["status"] = "sent" if sent else "send_failed"
+            em["actually_sent"] = sent
+
+    for fw in result.get("forwards_sent", []):
+        if fw.get("status") == "queued":
+            sent = await send_email_async(to=fw["to_email"], subject=fw["subject"], body=fw["body"])
+            fw["status"] = "forwarded" if sent else "send_failed"
+            fw["actually_sent"] = sent
 
 
 def _summarize_tool_input(tool_name: str, tool_input: dict) -> str:
