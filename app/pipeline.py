@@ -159,6 +159,8 @@ TOOLS = [
                             "status": {"type": "string", "enum": ["presente", "mancante", "incerto"]},
                             "matched_file": {"type": ["string", "null"]},
                             "note": {"type": "string"},
+                            "reference_url": {"type": ["string", "null"], "description": "URL alla modulistica o normativa di riferimento"},
+                            "reference_label": {"type": ["string", "null"], "description": "Etichetta del link di riferimento"},
                         },
                     },
                 },
@@ -227,14 +229,17 @@ PASSO 5: Chiama **produci_fascicolo** — SOLO DOPO aver fatto tutto il resto
 
 ## Uffici per inoltro
 
-- Istruttoria ordinaria OSP Eventi: """ + OFFICE_INFO["pec"] + """
-- Pubblico Spettacolo: autorizzazioni.pubblicospettacolo@pec.comune.roma.it
-- SUAP (attività commerciali): suap.municipioroma05@pec.comune.roma.it
-- Municipio I (Centro Storico/Testaccio): protocollo.municipioroma01@pec.comune.roma.it
-- Gabinetto del Sindaco (aree di pregio): protocollo.gabinettosindaco@pec.comune.roma.it
+- Istruttoria ordinaria OSP Eventi: victor.faramelli@gmail.com
+- Pubblico Spettacolo: victor.faramelli@gmail.com
+- SUAP (attività commerciali): victor.faramelli@gmail.com
+- Municipio I (Centro Storico/Testaccio): victor.faramelli@gmail.com
+- Gabinetto del Sindaco (aree di pregio): victor.faramelli@gmail.com
 
 ## Regole
 
+- Quando usi rispondi_al_cittadino, usa SEMPRE l'indirizzo email del mittente reale della PEC/email, \
+NON l'indirizzo che trovi dentro il contenuto dei documenti allegati. L'indirizzo del mittente reale \
+ti viene fornito nel messaggio iniziale.
 - Rispondi SEMPRE in italiano
 - Sii specifico: cita nomi di file, date, valori
 - Non inventare informazioni non presenti nei documenti
@@ -242,6 +247,11 @@ PASSO 5: Chiama **produci_fascicolo** — SOLO DOPO aver fatto tutto il resto
 - Le note per l'ufficio devono essere sintetiche e operative
 - Se qualcosa è ambiguo, segnalalo come da verificare
 - Il fascicolo finale deve contenere TUTTO: checklist completa, problemi, azione proposta
+- Per ogni documento mancante nella checklist, includi reference_url e reference_label \
+se disponibili dalla verifica_checklist. Questi link permettono al cittadino di scaricare \
+i moduli o consultare la normativa direttamente dal sito di Roma Capitale.
+- Quando scrivi l'email al cittadino, per ogni documento mancante cita il link di riferimento \
+dove può scaricare il modulo o trovare le istruzioni.
 
 ## Segnali di escalation a Pubblico Spettacolo (art. 68/80 TULPS)
 - Partecipanti > 200
@@ -283,6 +293,7 @@ async def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
         result = {
             "checklist_name": checklist["name"],
             "reference": checklist["reference"],
+            "modulistica_url": checklist.get("modulistica_url", ""),
             "required_documents": [],
             "conditional_documents": [],
         }
@@ -296,6 +307,8 @@ async def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
                 "condition": doc.get("condition"),
                 "description": doc["description"],
                 "likely_present": any(doc["id"] in d or doc["name"].lower() in d for d in docs_found),
+                "reference_url": doc.get("reference_url"),
+                "reference_label": doc.get("reference_label"),
             }
             result["required_documents"].append(item)
 
@@ -304,6 +317,7 @@ async def _execute_tool(tool_name: str, tool_input: dict, context: dict) -> str:
                 "id": doc["id"],
                 "name": doc["name"],
                 "condition": doc["condition"],
+                "reference_url": doc.get("reference_url"),
             })
 
         return json.dumps(result, ensure_ascii=False, indent=2)
@@ -609,7 +623,7 @@ async def process_case(
     return result
 
 
-async def send_queued_emails(result: dict, pratica_url: str) -> None:
+async def send_queued_emails(result: dict, pratica_url: str, actual_sender: str | None = None) -> None:
     """Send all queued emails/forwards, appending the pratica link to citizen emails."""
     from .email_service import send_email_async, is_configured
     if not is_configured():
@@ -619,13 +633,16 @@ async def send_queued_emails(result: dict, pratica_url: str) -> None:
 
     for em in result.get("emails_sent", []):
         if em.get("status") == "queued":
+            # Always reply to the actual sender, not the address the agent extracted from documents
+            recipient = actual_sender or em["to"]
+            em["to"] = recipient
             body_with_link = (
                 em["body"] + "\n\n"
                 "---\n"
                 f"Fascicolo pratica disponibile al seguente link:\n"
                 f"{base_url}{pratica_url}\n"
             )
-            sent = await send_email_async(to=em["to"], subject=em["subject"], body=body_with_link)
+            sent = await send_email_async(to=recipient, subject=em["subject"], body=body_with_link)
             em["status"] = "sent" if sent else "send_failed"
             em["actually_sent"] = sent
 

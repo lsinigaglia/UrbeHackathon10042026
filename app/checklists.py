@@ -7,6 +7,7 @@ OSP_EVENTO_MUNICIPALE = {
     "name": "OSP Temporanea per Eventi / Manifestazioni Pubbliche",
     "office": "Ufficio Eventi Municipali — Municipio V",
     "reference": "DAC 91/2019, DAC 39/2014, Circolare Gabrielli 2017",
+    "modulistica_url": "https://www.comune.roma.it/web/it/scheda-servizi.page?tipo=mun&municipio=mun_v&contentId=INF1340651&stem=occupazione_suolo_pubblico",
     "documents": [
         {
             "id": "modulo_osp",
@@ -14,6 +15,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Compilato e firmato dal richiedente, con marca da bollo €16,00",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/modello_richiesta_OSP_eventi_pubbliche_manifestazioni.pdf",
+            "reference_label": "Scarica modulo OSP eventi (PDF) — Municipio V",
         },
         {
             "id": "documento_identita",
@@ -21,13 +24,17 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Del richiedente o del legale rappresentante",
+            "reference_url": None,
+            "reference_label": None,
         },
         {
             "id": "ricevuta_istruttoria",
             "name": "Ricevuta versamento diritti di istruttoria (€81,20)",
             "required": True,
             "condition": "Non richiesta per ONLUS o manifestazioni di volontariato",
-            "description": "Bonifico bancario a Roma Capitale",
+            "description": "Bonifico bancario a Roma Capitale — IBAN: IT 69 P 02008 05117 000400017084",
+            "reference_url": "https://www.comune.roma.it/web/it/scheda-servizi.page?tipo=mun&municipio=mun_v&contentId=INF1340651&stem=occupazione_suolo_pubblico",
+            "reference_label": "Info pagamento diritti istruttoria — Municipio V",
         },
         {
             "id": "planimetria_stralcio",
@@ -35,6 +42,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Con indicazione della strada/piazza",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/DAC_Delib_91_05_12_2019_Regolamento_OSP_2019.pdf",
+            "reference_label": "Regolamento OSP 2019 (DAC 91/2019) — specifiche elaborati tecnici",
         },
         {
             "id": "planimetria_strada",
@@ -43,6 +52,8 @@ OSP_EVENTO_MUNICIPALE = {
             "condition": None,
             "description": "Con OSP esistenti, arredi urbani, rampe accessibilità, "
                           "percorsi tattili, marciapiedi. Su percorsi TPL: fermate bus e transitabilità",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/DAC_Delib_91_05_12_2019_Regolamento_OSP_2019.pdf",
+            "reference_label": "Regolamento OSP 2019 — art. 3-ter requisiti planimetrici",
         },
         {
             "id": "planimetria_occupazione",
@@ -50,6 +61,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Con tipologia e forme degli allestimenti previsti",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/DAC_Delib_91_05_12_2019_Regolamento_OSP_2019.pdf",
+            "reference_label": "Regolamento OSP 2019 — requisiti pianta occupazione",
         },
         {
             "id": "dettagli_allestimenti",
@@ -57,6 +70,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Per strutture temporanee, palchi, gazebi, etc.",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/DAC_Delib_91_05_12_2019_Regolamento_OSP_2019.pdf",
+            "reference_label": "Regolamento OSP 2019 — dettagli allestimenti",
         },
         {
             "id": "foto_ambientali",
@@ -64,6 +79,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Formato minimo 18x24 cm",
+            "reference_url": None,
+            "reference_label": None,
         },
         {
             "id": "relazione_tecnica",
@@ -71,6 +88,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Descrizione dell'evento e degli allestimenti",
+            "reference_url": None,
+            "reference_label": None,
         },
         {
             "id": "tabella_rischio",
@@ -78,6 +97,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Compilata dall'organizzatore. Punteggio: basso <15, medio 15-25, elevato >30",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/DD_1195_Allegato_G_Valutazione_Rischio_Manifestazioni_Pubbliche.pdf",
+            "reference_label": "Scarica tabella valutazione rischio (PDF) — Allegato G",
         },
         {
             "id": "piano_emergenza",
@@ -86,6 +107,8 @@ OSP_EVENTO_MUNICIPALE = {
             "condition": None,
             "description": "Redatto da tecnico abilitato ex D.Lgs. 81/2008, "
                           "conforme alla Circolare Gabrielli",
+            "reference_url": "https://www.comune.roma.it/web/it/scheda-servizi.page?tipo=mun&municipio=mun_v&contentId=INF1340651&stem=occupazione_suolo_pubblico",
+            "reference_label": "Scarica modelli piano emergenza (Modello 1 e 2) — Municipio V",
         },
         {
             "id": "polizza_assicurativa",
@@ -93,6 +116,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": "Per associazioni/enti/società che organizzano manifestazioni ricreative/culturali",
             "description": "Copertura danni a proprietà e beni di Roma Capitale",
+            "reference_url": None,
+            "reference_label": None,
         },
         {
             "id": "privacy",
@@ -100,6 +125,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": None,
             "description": "Commercio e attività produttive (SUAP)",
+            "reference_url": "https://www.comune.roma.it/web/it/scheda-servizi.page?tipo=mun&municipio=mun_v&contentId=INF1340651&stem=occupazione_suolo_pubblico",
+            "reference_label": "Scarica informativa privacy (PDF) — Municipio V",
         },
         {
             "id": "marca_bollo_concessione",
@@ -107,6 +134,8 @@ OSP_EVENTO_MUNICIPALE = {
             "required": True,
             "condition": "Salvo esenzione",
             "description": "Da applicare sull'atto di concessione",
+            "reference_url": None,
+            "reference_label": None,
         },
     ],
     "conditional_documents": [
@@ -114,21 +143,25 @@ OSP_EVENTO_MUNICIPALE = {
             "id": "docs_ente",
             "name": "Documentazione ente/associazione (statuto, CF, P.IVA, dati legale rappresentante)",
             "condition": "Se il richiedente è un ente, associazione o ONLUS",
+            "reference_url": None,
         },
         {
             "id": "firma_tecnico",
             "name": "Elaborati tecnici firmati da tecnico abilitato iscritto all'albo",
             "condition": "Per gli elaborati da a) a d). Minimo 3 copie (6 in Città Storica)",
+            "reference_url": "https://www.comune.roma.it/web-resources/cms/documents/DAC_Delib_91_05_12_2019_Regolamento_OSP_2019.pdf",
         },
         {
             "id": "scia_alimentare",
             "name": "SCIA somministrazione alimenti e bevande",
             "condition": "Se l'evento prevede vendita/somministrazione cibo o bevande",
+            "reference_url": "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF30498",
         },
         {
             "id": "nulla_osta_soprintendenza",
             "name": "Nulla osta Soprintendenza",
             "condition": "Se l'area è soggetta a vincolo culturale/paesaggistico",
+            "reference_url": "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF59788",
         },
     ],
 }

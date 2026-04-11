@@ -437,6 +437,13 @@ main {
 }
 
 .checklist-detail .doc-name { font-weight: 500; }
+.checklist-detail .doc-ref { margin-top: 3px; }
+.checklist-detail .doc-ref a {
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: underline;
+  font-weight: 500;
+}
 .checklist-detail .doc-note { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 .checklist-detail .doc-match { font-size: 11px; color: var(--accent); margin-top: 2px; }
 

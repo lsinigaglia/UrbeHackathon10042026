@@ -238,6 +238,9 @@ function showResults(data) {
   const checklist = assess.checklist || [];
   document.getElementById('checklist').innerHTML = checklist.map(item => {
     const icons = { presente: '&#10003;', mancante: '&#10007;', incerto: '?' };
+    const refLink = item.reference_url
+      ? `<div class="doc-ref"><a href="${item.reference_url}" target="_blank">${item.reference_label || 'Riferimento normativo'}</a></div>`
+      : '';
     return `
       <div class="checklist-item">
         <div class="check-icon ${item.status}">${icons[item.status] || '?'}</div>
@@ -245,6 +248,7 @@ function showResults(data) {
           <div class="doc-name">${item.document_name}</div>
           ${item.note ? `<div class="doc-note">${item.note}</div>` : ''}
           ${item.matched_file ? `<div class="doc-match">&#8594; ${item.matched_file}</div>` : ''}
+          ${item.status === 'mancante' ? refLink : ''}
         </div>
       </div>
     `;

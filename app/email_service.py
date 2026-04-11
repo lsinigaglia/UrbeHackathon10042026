@@ -121,7 +121,8 @@ def fetch_new_emails() -> list[dict]:
 
                 # Skip noreply / newsletter / automated senders
                 sender_email = _extract_email_address(sender).lower()
-                skip_patterns = ["noreply", "no-reply", "newsletter", "mailer-daemon", "postmaster"]
+                skip_patterns = ["noreply", "no-reply", "newsletter", "mailer-daemon", "postmaster",
+                                 "posta-certificata", "legalmail", "delivery", "bounce"]
                 if any(p in sender_email for p in skip_patterns):
                     print(f"[EMAIL] Skipping automated sender: {sender_email}", file=sys.stderr)
                     continue
@@ -280,8 +281,8 @@ async def start_email_poller():
                     result["pratica_id"] = pratica_id
                     result["pratica_url"] = f"/pratica/{pratica_id}"
 
-                    # Send queued emails with pratica link
-                    await send_queued_emails(result, f"/pratica/{pratica_id}")
+                    # Send queued emails with pratica link — reply to the actual sender
+                    await send_queued_emails(result, f"/pratica/{pratica_id}", actual_sender=email_data["sender_email"])
 
                     # Update store
                     email_store.update_email(mid,
